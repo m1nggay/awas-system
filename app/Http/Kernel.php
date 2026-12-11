@@ -68,6 +68,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role' => \App\Http\Middleware\EnsureRole::class,
         'idle' => \App\Http\Middleware\IdleTimeout::class,
+        'active' => \App\Http\Middleware\EnsureAccountActive::class,
         'reminders' => \App\Http\Middleware\SendBillReminders::class,
     ];
 }

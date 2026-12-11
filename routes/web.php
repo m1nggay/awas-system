@@ -76,7 +76,7 @@ Route::post('/auth/{provider}/unlink', [Auth\SocialLoginController::class, 'unli
 | Signed-in pages
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'idle', 'reminders'])->group(function () {
+Route::middleware(['auth', 'active', 'idle', 'reminders'])->group(function () {
     // Inactivity timer on every signed-in page: time left, and "Stay signed in".
     Route::get('/session/status', [SessionController::class, 'status'])->name('session.status');
     Route::post('/session/keep-alive', [SessionController::class, 'keepAlive'])->name('session.keep-alive');
